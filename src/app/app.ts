@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { UserFormComponent } from './components/user-form/user-form';
+import { UserListComponent } from './components/user-list/user-list';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [UserFormComponent, UserListComponent],
+  templateUrl: './app.html'
 })
-export class App {
-  protected readonly title = signal('angular-user-management');
-}
+export class AppComponent {}

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 import { User } from '../models/user.model';
 
 @Injectable({
@@ -6,16 +7,17 @@ import { User } from '../models/user.model';
 })
 export class UserService {
 
-  private users: User[] = [
+  private users$ = new BehaviorSubject<User[]>([
     { id: 1, name: 'John', email: 'john@test.com', role: 'Admin' },
     { id: 2, name: 'Mary', email: 'mary@test.com', role: 'User' }
-  ];
+  ]);
 
-  getUsers(): User[] {
-    return this.users;
+  getUsers() {
+    return this.users$.asObservable();
   }
 
   addUser(user: User) {
-    this.users.push({ ...user, id: Date.now() });
+    const currentUsers = this.users$.value;
+    this.users$.next([...currentUsers, { ...user, id: Date.now() }]);
   }
 }

@@ -1,0 +1,16 @@
+<h3>Add User</h3>
+
+<form [formGroup]="userForm" (ngSubmit)="submit()">
+  <input type="text" placeholder="Name" formControlName="name" />
+  <br /><br />
+
+  <input type="email" placeholder="Email" formControlName="email" />
+  <br /><br />
+
+  <input type="text" placeholder="Role" formControlName="role" />
+  <br /><br />
+
+  <button type="submit" [disabled]="userForm.invalid">
+    Add User
+  </button>
+</form>
